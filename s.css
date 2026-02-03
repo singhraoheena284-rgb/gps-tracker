@@ -1,0 +1,115 @@
+/* ================== Global ================== */
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+    background:#0f2027;
+    color:#333;
+}
+
+/* ================== Animated Pattern Background ================== */
+.circles-background{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 30%, #00c6ff55 40px, transparent 41px),
+        radial-gradient(circle at 80% 60%, #f7706255 45px, transparent 46px),
+        radial-gradient(circle at 50% 90%, #ffd20055 30px, transparent 31px),
+        linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+    animation: drift 20s infinite alternate;
+}
+
+@keyframes drift{
+    from{ filter:hue-rotate(0deg); }
+    to{ filter:hue-rotate(40deg); }
+}
+
+/* ================== Glow Orbs ================== */
+.glow{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.7;
+    animation: float 8s infinite ease-in-out;
+}
+
+.g1{ background:#00c6ff; top:10%; left:15%; }
+.g2{ background:#ff758c; bottom:15%; right:10%; animation-delay:2s; }
+.g3{ background:#ffd200; top:60%; left:70%; animation-delay:4s; }
+
+/* @keyframes float{
+    0%{ transform:translateY(0); }
+    50%{ transform:translateY(-30px); }
+    100%{ transform:translateY(0); }
+} */
+
+/* ================== Main Card ================== */
+.card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(255,255,255,0.92);
+    padding:40px 55px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:
+        0 25px 50px rgba(0,0,0,0.45),
+        inset 0 0 20px rgba(255,255,255,0.6);
+    backdrop-filter:blur(6px);
+}
+
+.card h2{
+    margin-bottom:20px;
+    color:#0f2027;
+    text-shadow:1px 1px 2px #aaa;
+}
+
+/* ================== Button ================== */
+button{
+    padding:14px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff7f50,#ff4500);
+    color:#fff;
+    cursor:pointer;
+    transition:0.35s ease;
+    box-shadow:0 10px 20px rgba(255,127,80,0.5);
+}
+
+button:hover{
+    transform:scale(1.12);
+    box-shadow:
+        0 0 20px #ff7f50,
+        0 0 40px #ff4500;
+}
+
+/* ================== Coordinates Card ================== */
+#loc{
+    margin-top:30px;
+    padding:18px 25px;
+    font-size:18px;
+    font-weight:600;
+    background:#ffffff;
+    border-radius:15px;
+    box-shadow:0 12px 25px rgba(0,0,0,0.25);
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.6s ease;
+}
+
+#loc.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Animated text glow */
+#loc span{
+    display:inline-block;
+    animation:pulse 1.5s infinite alternate;
+}
+
